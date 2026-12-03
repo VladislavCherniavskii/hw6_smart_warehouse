@@ -1,0 +1,7 @@
+confluent-kafka==2.6.1
+cassandra-driver==3.29.2
+fastavro==1.9.7
+requests==2.32.3
+prometheus-client==0.21.0
+fastapi==0.115.5
+uvicorn[standard]==0.32.1

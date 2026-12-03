@@ -1,0 +1,20 @@
+groups:
+  - name: smart-warehouse-alerts
+    rules:
+      - alert: WarehouseConsumerLagHigh
+        expr: max(consumer_lag) > 100
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Warehouse consumer lag is high"
+          description: "Consumer lag has been above 100 messages for at least 2 minutes."
+
+      - alert: CassandraWriteErrors
+        expr: increase(cassandra_write_errors_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cassandra write errors detected"
+          description: "The warehouse consumer reported Cassandra write errors in the last 5 minutes."
